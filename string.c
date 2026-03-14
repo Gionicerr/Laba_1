@@ -187,15 +187,15 @@ String** StringParsing(String* GivenString, String* Separator, size_t* StringsCo
         printf("ERROR, check your string or Separator string\n\n");
         return NULL;
     }
-    size_t DevidCount = 1;
+    size_t SepCount = 1;
     for(size_t CharIdx=0; CharIdx<GivenString->Length; CharIdx++){
         void* CurrentElem = (char*)GivenString->Data + CharIdx * GivenString->TypeInfo->size;
         if(IsSeparator(CurrentElem, Separator)){
-            DevidCount += 2;
+            SepCount += 2;
         }
     }
     size_t Start = 0;
-    String** Result = malloc(DevidCount * sizeof(String*));
+    String** Result = malloc(SepCount * sizeof(String*));
     if(!Result){
         printf("Unexpected ERROR, failed to malloc\n\n");
         return NULL;
